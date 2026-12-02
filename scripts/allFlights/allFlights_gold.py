@@ -20,7 +20,8 @@ def run_gold_transform(**context):
             arrival_airport_icao,
             departure_airport_in_dim,
             arrival_airport_in_dim,
-            ingestion_timestamp
+            ingestion_timestamp,
+            airline_icao
         )
 
         SELECT
@@ -57,7 +58,9 @@ def run_gold_transform(**context):
                 ELSE FALSE
             END,
 
-            NOW()
+            NOW(),
+
+            f.airline_icao
 
         FROM silver.flights_silver f
 
