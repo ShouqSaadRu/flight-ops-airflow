@@ -27,7 +27,7 @@ defualt_args = {
     dag_id = "allflights_ops_dag",
     default_args = defualt_args,
     start_date = datetime(2026,1,1),
-    schedule = None, #"0 * * * *",
+    schedule ="0 * * * *"  , #None،
     catchup = False,
     template_searchpath="/opt/airflow/sql",
     max_active_runs=1,
@@ -38,8 +38,6 @@ def allFlights():
             task_id = "bronze_ingest",
             python_callable = run_bronze_ingestion,
     )
-
-
 
         silver = PythonOperator(
             task_id = "silver_transform",

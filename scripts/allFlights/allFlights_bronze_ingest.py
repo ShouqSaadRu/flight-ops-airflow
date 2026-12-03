@@ -20,7 +20,7 @@ def run_bronze_ingestion(**context):
     end = pendulum.now("UTC").start_of("hour")
 
     # previous completed hour
-    begin = end.subtract(hours=2)
+    begin = end.subtract(hours=1)
 
     begin_timestamp = int(begin.timestamp())
     end_timestamp = int(end.timestamp())
