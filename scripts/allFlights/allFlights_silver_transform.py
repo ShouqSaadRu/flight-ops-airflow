@@ -107,6 +107,30 @@ def run_silver_transform(**context):
     .str[:3]
     .replace("", pd.NA)
 )
+    
+    airport_columns = [
+        "estDepartureAirport",
+        "estArrivalAirport"
+    ]
+
+    for col in airport_columns:
+        df[col] = (
+            df[col]
+            .astype("string")
+            .str.strip()
+            .str.upper()
+            .replace("", pd.NA)
+            .fillna("ZZZZ")
+        )
+
+    df["airline_icao"] = (
+        df["airline_icao"]
+        .astype("string")
+        .str.strip()
+        .str.upper()
+        .replace("", pd.NA)
+        .fillna("UNK")
+    )
 
     integer_columns = [
         "estDepartureAirportHorizDistance",
