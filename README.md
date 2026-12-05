@@ -125,13 +125,13 @@ The Gold layer includes a fact table and dimension tables connected through airp
 
 The overview page presents flight activity over time, airline volumes, country-level distributions, top routes, and high-level KPIs. It includes date, airline, departure country, and arrival country filters.
 
-![Flight Operations Overview](docs/images/flight_operations_overview.webp)
+![Flight Operations Overview](docs/images/flight_operations_overview.png)
 
 ### 3. Airport & Routes
 
 The Airport & Routes page provides a geographic view of airport locations, departure and arrival flight metrics, and the top departure airports.
 
-![Airport and Routes Dashboard](docs/images/airport_and_routes_dashboard.webp)
+![Airport and Routes Dashboard](docs/images/airport_and_routes_dashboard.png)
 
 
 ## Database Screenshots
