@@ -25,7 +25,7 @@ The project implements two data pipelines:
                 PostgreSQL
                       |
                  Power BI
-             (Coming Soon)
+          (Interactive Dashboards)
 ```
 
 ## Tech Stack
@@ -107,6 +107,32 @@ The Flights pipeline consists of three sequential tasks:
 The Gold layer includes a fact table and three dimension tables, connected through airport, country, and airline identifiers.
 
 ![Gold Data Model](docs/images/gold_data_model_erd.webp)
+
+## Power BI Dashboards
+
+The Power BI report contains two pages for exploring flight activity and airport operations.
+
+
+### 1. Semantic Model
+
+The Gold layer includes a fact table and dimension tables connected through airport, country, and airline identifiers. The model also includes separate departure and arrival airport/country dimensions to support analysis from both perspectives.
+
+![Semantic Model](docs/images/gold_data_model.webp)
+
+
+
+### 2. Flight Operations Overview
+
+The overview page presents flight activity over time, airline volumes, country-level distributions, top routes, and high-level KPIs. It includes date, airline, departure country, and arrival country filters.
+
+![Flight Operations Overview](docs/images/flight_operations_overview.webp)
+
+### 3. Airport & Routes
+
+The Airport & Routes page provides a geographic view of airport locations, departure and arrival flight metrics, and the top departure airports.
+
+![Airport and Routes Dashboard](docs/images/airport_and_routes_dashboard.webp)
+
 
 ## Database Screenshots
 
