@@ -72,12 +72,28 @@ def run_gold_transform(**context):
         DO NOTHING;
     """
 
+    update_metadata_sql = """
+    INSERT INTO gold.etl_metadata (
+        pipeline_name,
+        last_successful_load
+    )
+    VALUES (
+        'flight_ops',
+        NOW()
+    )
+    ON CONFLICT (pipeline_name)
+    DO UPDATE SET
+        last_successful_load = EXCLUDED.last_successful_load;
+"""
+
     try:
         with conn.cursor() as cursor:
 
             cursor.execute(insert_sql)
 
             inserted_count = cursor.rowcount
+
+            cursor.execute(update_metadata_sql)
 
         conn.commit()
 
